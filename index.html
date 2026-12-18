@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #ffb6c1, #ff69b4);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 55px);
+    margin: 20px;
+}
+
+p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 15px;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.3); }
+}
+
+button {
+    background: white;
+    color: #e84393;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#surprise {
+    display: none;
+    padding: 35px 15px;
+    animation: appear 1.5s;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.cake {
+    font-size: 100px;
+    animation: bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+    to { transform: translateY(-15px); }
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px;
+}
+
+.gallery img {
+    width: 180px;
+    height: 210px;
+    object-fit: cover;
+    border: 5px solid white;
+    border-radius: 15px;
+}
+
+.letter {
+    background: #fff0f5;
+    color: #c2185b;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 650px;
+    margin: 25px auto;
+    animation: letterOpen 1.5s ease-out;
+}
+@keyframes letterOpen {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+footer {
+    padding: 30px;
+}
+#candles {
+    font-size: 35px;
+    transition: 1s;
+}
+
+.blown {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Happy Birthday,<br>Sunshine!</h1>
+
+    <p>
+        Today is the most special day because
+        someone incredibly special was born.
+        I made something just for you!
+    </p>
+
+   <button onclick="openSurprise()">
+    Open Your Surprise 🎁
+</button>
+
+<audio controls>
+    <source src="./mehbooba.mp3" type="audio/mpeg">
+</audio>
+
+    <div id="surprise">
+
+        <h1>Happy Birthday My Love! 💗</h1>
+
+        <div id="birthdayCake">
+    <div id="candles">🕯️ 🕯️ 🕯️</div>
+    <div id="cake">🎂</div>
+</div>
+
+<button onclick="blowCandles()">Blow the Candles 🕯️</button>
+<button onclick="cutCake()">Cut the Cake 🔪</button>
+
+        <p>
+            May your life always be filled with
+            happiness, love, laughter and success.
+        </p>
+
+        <button onclick="fireworks()">
+            Make a Wish ✨
+        </button>
+
+        <h1>Our Beautiful Memories 📸</h1>
+
+        <div class="gallery">
+    <img src="photo1.jpeg" alt="Our memory 1">
+<img src="Photo2.jpeg" alt="Our memory 2">
+<img src="Photo3.jpeg" alt="Our memory 3">
+<img src="Photo4.jpeg" alt="Our memory 4">
+<img src="Photo5.jpeg" alt="Our memory 5">
+<img src="Photo6.jpeg" alt="Our memory 6">
+</div>
+
+        <button onclick="openLetter()">💌 Open My Letter</button>
+
+<div class="letter" id="loveLetter" style="display:none;">
+
+            <h1>A Letter For You 💌</h1>
+
+           <p>
+    Maybe something magical happened when our paths crossed,
+    because you became my favourite part of every day. ❤️
+    <br><br>
+    Your smile is my favourite happiness.
+    Your presence is my greatest peace.
+    <br><br>
+    I may not be perfect, but I promise to love you
+    in my own little ways, every single day.
+    <br><br>
+    Happy Birthday, My Love! ❤️
+    <br>
+    Forever Yours 💗
+</p>
+
+        </div>
+
+        <h1>🎉 Happy Birthday! 🎉</h1>
+
+    </div>
+
+</div>
+
+<footer>
+    Made With ❤️ Just For You
+</footer>
+
+<script>
+    function openLetter() {
+    document.getElementById("loveLetter").style.display = "block";
+}
+
+function openSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    mehbooba.currentTime = 0;
+mehbooba.play().catch(error => console.log(error));
+
+    fireworks();
+
+    document.getElementById("surprise")
+        .scrollIntoView({ behavior: "smooth" });
+}
+function blowCandles() {
+    happyBirthday.currentTime = 0;
+    happyBirthday.play();
+
+    document.getElementById("candles").classList.add("blown");
+
+    alert("Make a wish! ❤️");
+}
+function cutCake() {
+    document.getElementById("cake").innerHTML = "🍰";
+    fireworks();
+    alert("Happy Birthday, My Love! ❤️");
+}
+function fireworks() {
+
+    for(let i = 0; i < 30; i++) {
+
+        let heart = document.createElement("div");
+
+        heart.innerHTML = "💗";
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = "25px";
+        heart.style.zIndex = "999";
+
+        document.body.appendChild(heart);
+
+        heart.animate([
+            {transform: "translateY(0)", opacity: 1},
+            {transform: "translateY(-100vh)", opacity: 0}
+        ], {
+            duration: 3000 + Math.random() * 2000
+        });
+
+        setTimeout(() => heart.remove(), 5000);
+
+    }
+
+}
+
+const mehbooba = new Audio("mehbooba.mp3");
+const happyBirthday = new Audio("happybirthday.mp3");
+</script>
+</body>
+</html>
